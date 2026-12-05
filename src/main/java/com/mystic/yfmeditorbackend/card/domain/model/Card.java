@@ -120,6 +120,7 @@ public final class Card {
         }
 
         public Card build() {
+            // TODO: verify atk, dfd and level restrictions by card type against the original game
             return new Card(this);
         }
     }
