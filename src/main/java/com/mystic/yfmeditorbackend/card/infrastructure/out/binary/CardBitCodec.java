@@ -5,6 +5,10 @@ import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.Card
 import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardTextData;
 import com.mystic.yfmeditorbackend.shared.yfm.YfmCharsetTable;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
@@ -148,5 +152,62 @@ public final class CardBitCodec {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         int offsetBase = calculateBigCardArtOffset(cardNumber);
         return offsetBase + RELATIVE_POSITION_CARD_NAME;
+    }
+
+    public static byte[] yfm8bppIndexedToPng(byte[] pixelBytes, byte[] clutBytes, int width, int height) throws IOException {
+
+        int expectedPixels = width * height;
+
+        if (pixelBytes.length != expectedPixels) throw new IllegalArgumentException("Invalid pixel data size!");
+
+        if (clutBytes.length == 0 || clutBytes.length % 2 != 0) throw new IllegalArgumentException("Invalid CLUT data!");
+
+        int paletteSize = clutBytes.length / 2;
+
+        // Convert PS1 BGR555 palette to RGB
+        int[] palette = new int[paletteSize];
+
+        for (int i = 0; i < paletteSize; i++) {
+
+            int low = Byte.toUnsignedInt(clutBytes[i * 2]);
+            int high = Byte.toUnsignedInt(clutBytes[i * 2 + 1]);
+
+            int color = low | (high << 8);
+
+            int r5 = color & 0x1F;
+            int g5 = (color >> 5) & 0x1F;
+            int b5 = (color >> 10) & 0x1F;
+
+            int r = (r5 << 3) | (r5 >> 2);
+            int g = (g5 << 3) | (g5 >> 2);
+            int b = (b5 << 3) | (b5 >> 2);
+
+            int alpha = 255;
+
+            palette[i] = (alpha << 24) | (r << 16) | (g << 8) | b;
+        }
+
+        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+
+        // Map each pixel index to its corresponding CLUT color
+        for (int i = 0; i < pixelBytes.length; i++) {
+
+            int paletteIndex = Byte.toUnsignedInt(pixelBytes[i]);
+
+            if (paletteIndex >= paletteSize) throw new IllegalArgumentException("Pixel index exceeds CLUT size!");
+
+            int x = i % width;
+            int y = i / width;
+
+            image.setRGB(x, y, palette[paletteIndex]);
+        }
+
+        // Encode image as PNG
+        try (ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+
+            ImageIO.write(image, "PNG", output);
+
+            return output.toByteArray();
+        }
     }
 }
