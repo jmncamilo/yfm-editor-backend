@@ -1,14 +1,14 @@
 package com.mystic.yfmeditorbackend.card.infrastructure.out.binary;
 
 import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardMainStatsData;
-import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardNameData;
+import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardSecondaryStatsData;
+import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardTextData;
 import com.mystic.yfmeditorbackend.shared.yfm.YfmCharsetTable;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-import static com.mystic.yfmeditorbackend.card.infrastructure.out.binary.CardOffsets.INITIAL_CARD_NAME_DATA_BASE_OFFSET;
-import static com.mystic.yfmeditorbackend.card.infrastructure.out.binary.CardOffsets.INITIAL_CARD_NAME_POINTER_TABLE_OFFSET;
+import static com.mystic.yfmeditorbackend.card.infrastructure.out.binary.CardOffsets.*;
 
 public final class CardBitCodec {
     public CardBitCodec() {
@@ -41,18 +41,18 @@ public final class CardBitCodec {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         buffer.order(ByteOrder.LITTLE_ENDIAN);
 
-        short offset = buffer.getShort(INITIAL_CARD_NAME_POINTER_TABLE_OFFSET + ((cardNumber - 1) * 2));
+        short offset = buffer.getShort(INITIAL_CARD_NAME_POINTER_TABLE + ((cardNumber - 1) * 2));
         int offsetUnsigned = Short.toUnsignedInt(offset);
 
-        return INITIAL_CARD_NAME_DATA_BASE_OFFSET + offsetUnsigned;
+        return INITIAL_CARD_NAME_DATA_BASE + offsetUnsigned;
     }
 
-    public static CardNameData unpackName(ByteBuffer buffer, int cardNumber) {
+    public static CardTextData unpackName(ByteBuffer buffer, int cardNumber) {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
         buffer.order(ByteOrder.LITTLE_ENDIAN);
 
-        int finalOffset = calculateCardNameOffset(buffer, cardNumber);
-        buffer.position(finalOffset);
+        int offset = calculateCardNameOffset(buffer, cardNumber);
+        buffer.position(offset);
 
         StringBuilder nameCardBuilder = new StringBuilder();
         int bytesCounter = 0;
@@ -68,7 +68,25 @@ public final class CardBitCodec {
             bytesCounter++;
         }
 
-        return new CardNameData(nameCardBuilder.toString(), bytesCounter);
+        return new CardTextData(nameCardBuilder.toString(), bytesCounter);
+    }
+
+    public static int calculateSecondaryCardStatsOffset(int cardNumber) {
+        if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
+        return INITIAL_BLOCK_CARD_SECONDARY_STATS + (cardNumber - 1);
+    }
+
+    public static CardSecondaryStatsData unpackSecondaryCardStats(ByteBuffer buffer, int cardNumber) {
+        if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
+        buffer.order(ByteOrder.LITTLE_ENDIAN);
+
+        int offset = calculateSecondaryCardStatsOffset(cardNumber);
+        int offsetValue = buffer.get(offset) & 0xFF;
+
+        int levelCard = offsetValue & 0x0F;
+        int attributeCard = (offsetValue >>> 4) & 0x0F;
+
+        return new CardSecondaryStatsData(levelCard, attributeCard);
     }
 
 }

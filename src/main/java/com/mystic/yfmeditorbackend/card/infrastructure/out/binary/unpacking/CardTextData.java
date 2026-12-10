@@ -1,7 +1,7 @@
 package com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking;
 
-public record CardNameData(
-        String name,
+public record CardTextData(
+        String text,
         int maxBytes
 ) {
 }
