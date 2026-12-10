@@ -120,4 +120,33 @@ public final class CardBitCodec {
 
         return new CardTextData(descriptionCardBuilder.toString(), bytesCounter);
     }
+
+    public static int calculateBigCardArtOffset(int cardNumber) {
+        if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
+        return INITIAL_CARD_RESOURCE_OFFSET + ((cardNumber - 1) * CARD_RESOURCE_SIZE);
+    }
+
+    public static int calculateBigCardArtPaletteOffset(int cardNumber) {
+        if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
+        int offsetBase = calculateBigCardArtOffset(cardNumber);
+        return offsetBase + RELATIVE_POSITION_BIG_CARD_ART_PALETTE;
+    }
+
+    public int calculateSmallCardArtOffset(int cardNumber) {
+        if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
+        int offsetBase = calculateBigCardArtOffset(cardNumber);
+        return offsetBase + RELATIVE_POSITION_SMALL_CARD_ART;
+    }
+
+    public int calculateSmallCardArtPaletteOffset(int cardNumber) {
+        if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
+        int offsetBase = calculateBigCardArtOffset(cardNumber);
+        return offsetBase + RELATIVE_POSITION_SMALL_CARD_ART_PALETTE;
+    }
+
+    public int calculateCardNameArtOffset(int cardNumber) {
+        if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
+        int offsetBase = calculateBigCardArtOffset(cardNumber);
+        return offsetBase + RELATIVE_POSITION_CARD_NAME;
+    }
 }
