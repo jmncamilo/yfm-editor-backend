@@ -11,7 +11,7 @@ import java.nio.ByteOrder;
 import static com.mystic.yfmeditorbackend.card.infrastructure.out.binary.CardOffsets.*;
 
 public final class CardBitCodec {
-    public CardBitCodec() {
+    private CardBitCodec() {
         throw new UnsupportedOperationException("Utility class");
     }
 
@@ -36,7 +36,7 @@ public final class CardBitCodec {
         return new CardMainStatsData(atk, dfd, secondaryGuardianStar, primaryGuardianStar, cardType);
     }
 
-    private static int calculateCardNameOffset(ByteBuffer buffer, int cardNumber) {
+    public static int calculateCardNameOffset(ByteBuffer buffer, int cardNumber) {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         buffer.order(ByteOrder.LITTLE_ENDIAN);
@@ -89,4 +89,35 @@ public final class CardBitCodec {
         return new CardSecondaryStatsData(levelCard, attributeCard);
     }
 
+    public static int calculateCardDescriptionOffset(ByteBuffer buffer, int cardNumber) {
+        if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
+        if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
+        buffer.order(ByteOrder.LITTLE_ENDIAN);
+
+        short offset = buffer.getShort(INITIAL_CARD_DESCRIPTION_POINTER_TABLE + (cardNumber - 1) * 2);
+        int offsetUnsigned = Short.toUnsignedInt(offset);
+
+        return INITIAL_CARD_DESCRIPTION_DATA_BASE + offsetUnsigned;
+    }
+
+    public static CardTextData unpackCardDescription(ByteBuffer buffer, int cardNumber) {
+        if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
+        buffer.order(ByteOrder.LITTLE_ENDIAN);
+
+        int offset = calculateCardDescriptionOffset(buffer, cardNumber);
+        buffer.position(offset);
+
+        StringBuilder descriptionCardBuilder = new StringBuilder();
+        int bytesCounter = 0;
+        while (buffer.hasRemaining()) {
+            byte currentByteRead = buffer.get();
+            if (currentByteRead == (byte) 0xFF) {
+                break;
+            }
+            descriptionCardBuilder.append(YfmCharsetTable.decodeChar(currentByteRead));
+            bytesCounter++;
+        }
+
+        return new CardTextData(descriptionCardBuilder.toString(), bytesCounter);
+    }
 }
