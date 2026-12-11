@@ -125,6 +125,7 @@ public final class CardBitCodec {
         return new CardTextData(descriptionCardBuilder.toString(), bytesCounter);
     }
 
+    // Calculates the pixel offset of the first card, which marks the start of the resource block used below
     public static int calculateBigCardArtOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         return INITIAL_CARD_RESOURCE_OFFSET + ((cardNumber - 1) * CARD_RESOURCE_SIZE);
@@ -209,5 +210,22 @@ public final class CardBitCodec {
 
             return output.toByteArray();
         }
+    }
+
+    public byte[] unpackBigCardArt(ByteBuffer buffer, int cardNumber) throws IOException {
+        if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
+
+        int startPixelOffset = calculateBigCardArtOffset(cardNumber);
+        int startClutOffset = calculateBigCardArtPaletteOffset(cardNumber);
+
+        // Pixel bytes
+        byte[] pixelBytes = new byte[102 * 96];
+        buffer.get(startPixelOffset, pixelBytes);
+
+        // CLUT bytes
+        byte[] clutBytes = new byte[512];
+        buffer.get(startClutOffset, clutBytes);
+
+        return yfm8bppIndexedToPng(pixelBytes, clutBytes, 102, 96);
     }
 }
