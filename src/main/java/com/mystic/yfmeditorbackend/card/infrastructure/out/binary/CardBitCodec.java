@@ -228,4 +228,21 @@ public final class CardBitCodec {
 
         return yfm8bppIndexedToPng(pixelBytes, clutBytes, 102, 96);
     }
+
+    public byte[] unpackSmallCardArt(ByteBuffer buffer, int cardNumber) throws IOException {
+        if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
+
+        int startPixelOffset = calculateSmallCardArtOffset(cardNumber);
+        int startClutOffset = calculateSmallCardArtPaletteOffset(cardNumber);
+
+        // Pixel bytes
+        byte[] pixelBytes = new byte[40 * 32];
+        buffer.get(startPixelOffset, pixelBytes);
+
+        // CLUT bytes
+        byte[] clutBytes = new byte[128];
+        buffer.get(startClutOffset, clutBytes);
+
+        return yfm8bppIndexedToPng(pixelBytes, clutBytes, 40, 32);
+    }
 }
