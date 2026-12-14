@@ -1,6 +1,7 @@
 package com.mystic.yfmeditorbackend.card.infrastructure.out.binary;
 
 import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardMainStatsData;
+import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardPasswordCostData;
 import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardSecondaryStatsData;
 import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardTextData;
 import com.mystic.yfmeditorbackend.shared.yfm.YfmCharsetTable;
@@ -26,8 +27,8 @@ public final class CardBitCodec {
 
     public static CardMainStatsData unpackMainStats(ByteBuffer buffer, int cardNumber) {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
-
         buffer.order(ByteOrder.LITTLE_ENDIAN);
+
         int offset = calculateMainStatsOffset(cardNumber);
         int offsetValue = buffer.getInt(offset);
 
@@ -249,5 +250,27 @@ public final class CardBitCodec {
     public int calculatePasswordAndCostOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         return INITIAL_BLOCK_CARD_PASSWORD_AND_COST + ((cardNumber - 1) * 8);
+    }
+
+    public CardPasswordCostData unpackPasswordAndStarchipCost(ByteBuffer buffer, int cardNumber) {
+        if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
+        buffer.order(ByteOrder.LITTLE_ENDIAN);
+
+        int starchipCostOffset = calculatePasswordAndCostOffset(cardNumber);
+        int passwordOffset = starchipCostOffset + 4;
+
+        int starchipCostValue = buffer.getInt(starchipCostOffset);
+
+        // Read reverse BCD
+        StringBuilder result = new StringBuilder(8);
+        for (int i = 3; i >= 0; i--) {
+            int value = Byte.toUnsignedInt(buffer.get(passwordOffset + i));
+
+            result.append((value >> 4) & 0x0F);
+            result.append(value & 0x0F);
+        }
+        String passwordValue = result.toString();
+
+        return new CardPasswordCostData(passwordValue, starchipCostValue);
     }
 }
