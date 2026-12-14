@@ -246,8 +246,8 @@ public final class CardBitCodec {
         return yfm8bppIndexedToPng(pixelBytes, clutBytes, 40, 32);
     }
 
-//    public int calculatePasswordAndCostOffset(int cardNumber) {
-//        if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
-//        return INITIAL_BLOCK_CARD_PASSWORD_AND_COST + ((cardNumber - 1) * 8);
-//    }
+    public int calculatePasswordAndCostOffset(int cardNumber) {
+        if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
+        return INITIAL_BLOCK_CARD_PASSWORD_AND_COST + ((cardNumber - 1) * 8);
+    }
 }
