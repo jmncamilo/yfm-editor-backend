@@ -81,7 +81,7 @@ public final class CardBitCodec {
         return INITIAL_BLOCK_CARD_SECONDARY_STATS + (cardNumber - 1);
     }
 
-    public static CardSecondaryStatsData unpackSecondaryCardStats(ByteBuffer buffer, int cardNumber) {
+    public static CardSecondaryStatsData unpackSecondaryStats(ByteBuffer buffer, int cardNumber) {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
         buffer.order(ByteOrder.LITTLE_ENDIAN);
 
@@ -105,7 +105,7 @@ public final class CardBitCodec {
         return INITIAL_CARD_DESCRIPTION_DATA_BASE + offsetUnsigned;
     }
 
-    public static CardTextData unpackCardDescription(ByteBuffer buffer, int cardNumber) {
+    public static CardTextData unpackDescription(ByteBuffer buffer, int cardNumber) {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
         buffer.order(ByteOrder.LITTLE_ENDIAN);
 
@@ -138,19 +138,19 @@ public final class CardBitCodec {
         return offsetBase + RELATIVE_POSITION_BIG_CARD_ART_PALETTE;
     }
 
-    public int calculateSmallCardArtOffset(int cardNumber) {
+    public static int calculateSmallCardArtOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         int offsetBase = calculateBigCardArtOffset(cardNumber);
         return offsetBase + RELATIVE_POSITION_SMALL_CARD_ART;
     }
 
-    public int calculateSmallCardArtPaletteOffset(int cardNumber) {
+    public static int calculateSmallCardArtPaletteOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         int offsetBase = calculateBigCardArtOffset(cardNumber);
         return offsetBase + RELATIVE_POSITION_SMALL_CARD_ART_PALETTE;
     }
 
-    public int calculateCardNameArtOffset(int cardNumber) {
+    public static int calculateCardNameArtOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         int offsetBase = calculateBigCardArtOffset(cardNumber);
         return offsetBase + RELATIVE_POSITION_CARD_NAME;
@@ -213,7 +213,7 @@ public final class CardBitCodec {
         }
     }
 
-    public byte[] unpackBigCardArt(ByteBuffer buffer, int cardNumber) throws IOException {
+    public static byte[] unpackBigCardArt(ByteBuffer buffer, int cardNumber) throws IOException {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
 
         int startPixelOffset = calculateBigCardArtOffset(cardNumber);
@@ -230,7 +230,7 @@ public final class CardBitCodec {
         return yfm8bppIndexedToPng(pixelBytes, clutBytes, 102, 96);
     }
 
-    public byte[] unpackSmallCardArt(ByteBuffer buffer, int cardNumber) throws IOException {
+    public static byte[] unpackSmallCardArt(ByteBuffer buffer, int cardNumber) throws IOException {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
 
         int startPixelOffset = calculateSmallCardArtOffset(cardNumber);
@@ -247,12 +247,12 @@ public final class CardBitCodec {
         return yfm8bppIndexedToPng(pixelBytes, clutBytes, 40, 32);
     }
 
-    public int calculatePasswordAndCostOffset(int cardNumber) {
+    public static int calculatePasswordAndCostOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         return INITIAL_BLOCK_CARD_PASSWORD_AND_COST + ((cardNumber - 1) * 8);
     }
 
-    public CardPasswordCostData unpackPasswordAndStarchipCost(ByteBuffer buffer, int cardNumber) {
+    public static CardPasswordCostData unpackPasswordAndStarchipCost(ByteBuffer buffer, int cardNumber) {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
         buffer.order(ByteOrder.LITTLE_ENDIAN);
 
