@@ -6,6 +6,7 @@ import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.Card
 import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardPasswordCostData;
 import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardSecondaryStatsData;
 import com.mystic.yfmeditorbackend.card.infrastructure.out.binary.unpacking.CardTextData;
+import org.springframework.stereotype.Repository;
 
 import java.nio.ByteOrder;
 import java.nio.MappedByteBuffer;
@@ -14,6 +15,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 
+@Repository
 public class BinaryCardRepository implements CardRepository {
     @Override
     public Card findById(int id) {
