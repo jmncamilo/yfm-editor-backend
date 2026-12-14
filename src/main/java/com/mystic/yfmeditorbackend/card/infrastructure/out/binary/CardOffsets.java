@@ -20,4 +20,5 @@ public final class CardOffsets {
     public static final int RELATIVE_POSITION_SMALL_CARD_ART = 0x31C0;
     public static final int RELATIVE_POSITION_SMALL_CARD_ART_PALETTE = 0x36C0;
     public static final int CARD_RESOURCE_SIZE = 0x3800;
+    public static final int INITIAL_BLOCK_CARD_PASSWORD_AND_COST = 0xFB9808;
 }

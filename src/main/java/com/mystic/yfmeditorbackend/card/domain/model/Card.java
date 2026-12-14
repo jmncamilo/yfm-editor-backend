@@ -16,7 +16,7 @@ public final class Card {
     private final int level;
     private final CardGuardianStar primaryGuardianStar;
     private final CardGuardianStar secondaryGuardianStar;
-    private final int password;
+    private final String password;
     private final int starchipCost;
     private final String description; 
     private final byte[] bigArtwork; 
@@ -55,7 +55,7 @@ public final class Card {
         private int level;
         private CardGuardianStar primaryGuardianStar;
         private CardGuardianStar secondaryGuardianStar;
-        private int password;
+        private String password;
         private int starchipCost;
 
         public Builder(int id, String name, CardType type, String description, byte[] bigArtwork, byte[] smallArtwork, CardAttribute attribute) {
@@ -107,8 +107,10 @@ public final class Card {
             return this;
         }
 
-        public Builder password(int password) {
-            if (password < 1 || password > 99999999) throw new IllegalArgumentException("Password must be between 1 and 99 99 99 99!");
+        public Builder password(String password) {
+            if (password == null || !password.matches("(?=.*[1-9])[0-9]{8}")) {
+                throw new IllegalArgumentException("Password must be an 8-digit number between 00000001 and 99999999!");
+            }
             this.password = password;
             return this;
         }
@@ -161,7 +163,7 @@ public final class Card {
         return secondaryGuardianStar;
     }
 
-    public int getPassword() {
+    public String getPassword() {
         return password;
     }
 
