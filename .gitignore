@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### YFM Files ###
+/src/main/resources/static/yfm-files/
