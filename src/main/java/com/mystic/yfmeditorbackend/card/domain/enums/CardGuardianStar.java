@@ -1,6 +1,7 @@
 package com.mystic.yfmeditorbackend.card.domain.enums;
 
 public enum CardGuardianStar {
+    NONE(0x00),
     MARS(0x01),
     JUPITER(0x02),
     SATURN(0x03),

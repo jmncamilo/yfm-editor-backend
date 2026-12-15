@@ -260,16 +260,20 @@ public final class CardBitCodec {
         int passwordOffset = starchipCostOffset + 4;
 
         int starchipCostValue = buffer.getInt(starchipCostOffset);
+        String passwordValue = null;
 
-        // Read reverse BCD
-        StringBuilder result = new StringBuilder(8);
-        for (int i = 3; i >= 0; i--) {
-            int value = Byte.toUnsignedInt(buffer.get(passwordOffset + i));
+        int passwordBytes = buffer.getInt(passwordOffset);
+        if (passwordBytes != 0xFFFFFFFE) {
+            // Read reverse BCD
+            StringBuilder result = new StringBuilder(8);
+            for (int i = 3; i >= 0; i--) {
+                int value = Byte.toUnsignedInt(buffer.get(passwordOffset + i));
 
-            result.append((value >> 4) & 0x0F);
-            result.append(value & 0x0F);
+                result.append((value >> 4) & 0x0F);
+                result.append(value & 0x0F);
+            }
+            passwordValue = result.toString();
         }
-        String passwordValue = result.toString();
 
         return new CardPasswordCostData(passwordValue, starchipCostValue);
     }

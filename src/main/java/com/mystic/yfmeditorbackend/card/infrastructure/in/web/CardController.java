@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
 import java.util.Map;
 
 @RestController
@@ -27,11 +28,19 @@ public class CardController {
             return ResponseEntity.notFound().build();
         }
 
-        Map<String, Object> response = Map.of(
-                "name", cardFounded.getName(),
-                "atk", cardFounded.getAtk(),
-                "dfd", cardFounded.getDfd()
-        );
+        Map<String, Object> response = new HashMap<>();
+        response.put("NAME", cardFounded.getName());
+        response.put("ATK", cardFounded.getAtk());
+        response.put("DFD", cardFounded.getDfd());
+        response.put("PASSWORD", cardFounded.getPassword());
+        response.put("COST", cardFounded.getStarchipCost());
+        response.put("PRIMARY GUARDIAN STAR", cardFounded.getPrimaryGuardianStar());
+        response.put("SECONDARY GUARDIAN STAR", cardFounded.getSecondaryGuardianStar());
+        response.put("LEVEL", cardFounded.getLevel());
+        response.put("DESCRIPTION", cardFounded.getDescription());
+        response.put("CARD NUMBER", cardFounded.getId());
+        response.put("ATTRIBUTE", cardFounded.getAttribute());
+        response.put("TYPE", cardFounded.getType());
 
         return ResponseEntity.ok(response);
     }

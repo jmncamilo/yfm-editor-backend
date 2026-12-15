@@ -92,7 +92,7 @@ public final class Card {
         }
 
         public Builder level(int level) {
-            if (level < 1 || level > 12) throw new IllegalArgumentException("Level star must be between 1 and 12!");
+            if (level < 0 || level > 12) throw new IllegalArgumentException("Level star must be between 1 and 12!");
             this.level = level;
             return this;
         }
@@ -108,7 +108,7 @@ public final class Card {
         }
 
         public Builder password(String password) {
-            if (password == null || !password.matches("(?=.*[1-9])[0-9]{8}")) {
+            if (password != null && !password.matches("(?=.*[1-9])[0-9]{8}")) {
                 throw new IllegalArgumentException("Password must be an 8-digit number between 00000001 and 99999999!");
             }
             this.password = password;
@@ -122,7 +122,6 @@ public final class Card {
         }
 
         public Card build() {
-            // TODO: verify atk, dfd and level restrictions by card type against the original game
             return new Card(this);
         }
     }

@@ -14,7 +14,7 @@ public final class BinaryCardMapper {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    public static Card toDomainMonsterCard(
+    public static Card toDomain(
             int cardNumber,
             CardMainStatsData cardMainStatsData,
             CardSecondaryStatsData cardSecondaryStatsData,
@@ -31,23 +31,6 @@ public final class BinaryCardMapper {
                 .level(cardSecondaryStatsData.level())
                 .primaryGuardianStar(CardGuardianStar.fromCode(cardMainStatsData.primaryGuardianStar()))
                 .secondaryGuardianStar(CardGuardianStar.fromCode(cardMainStatsData.secondaryGuardianStar()))
-                .password(cardPasswordCostData.password())
-                .starchipCost(cardPasswordCostData.starchipCost())
-                .build();
-    }
-
-    public static Card toDomainNonMonsterCard(
-            int cardNumber,
-            CardMainStatsData cardMainStatsData,
-            CardSecondaryStatsData cardSecondaryStatsData,
-            CardTextData cardNameData,
-            CardTextData cardDescriptionData,
-            CardPasswordCostData cardPasswordCostData,
-            byte[] bigCardArt,
-            byte[] smallCardArt
-    ) {
-        return new Card
-                .Builder(cardNumber, cardNameData.text(), CardType.fromCode(cardMainStatsData.cardType()), cardDescriptionData.text(), bigCardArt, smallCardArt, CardAttribute.fromCode(cardSecondaryStatsData.attribute()))
                 .password(cardPasswordCostData.password())
                 .starchipCost(cardPasswordCostData.starchipCost())
                 .build();

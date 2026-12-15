@@ -40,7 +40,7 @@ public class BinaryCardRepository implements CardRepository {
             byte[] smallCardArt = CardBitCodec.unpackSmallCardArt(wamrgBuffer, id);
             CardPasswordCostData cardPasswordCostData = CardBitCodec.unpackPasswordAndStarchipCost(wamrgBuffer, id);
 
-            return BinaryCardMapper.toDomainMonsterCard(
+            return BinaryCardMapper.toDomain(
                     id,
                     cardMainStatsData,
                     cardSecondaryStatsData,
