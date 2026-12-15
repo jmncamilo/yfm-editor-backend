@@ -28,6 +28,7 @@ public class CardController {
             return ResponseEntity.notFound().build();
         }
 
+        // TESTING
         Map<String, Object> response = new HashMap<>();
         response.put("NAME", cardFounded.getName());
         response.put("ATK", cardFounded.getAtk());
@@ -41,6 +42,8 @@ public class CardController {
         response.put("CARD NUMBER", cardFounded.getId());
         response.put("ATTRIBUTE", cardFounded.getAttribute());
         response.put("TYPE", cardFounded.getType());
+        response.put("BIG CARD ART", cardFounded.getBigArtwork());
+        response.put("SMALL CARD ART", cardFounded.getSmallArtwork());
 
         return ResponseEntity.ok(response);
     }

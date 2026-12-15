@@ -150,6 +150,17 @@ public final class CardBitCodec {
         return offsetBase + RELATIVE_POSITION_SMALL_CARD_ART_PALETTE;
     }
 
+    public static int calculateSmallCardArtDuplicatedOffset(int cardNumber) {
+        if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
+        return INITIAL_DUPLICATED_SMALL_CARD_ART + ((cardNumber - 1) * BLOCK_SIZE_DUPLICATED_SMALL_CARD_ART);
+    }
+
+    public static int calculateSmallCardArtPaletteDuplicatedOffset(int cardNumber) {
+        if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
+        int offsetBase = calculateSmallCardArtDuplicatedOffset(cardNumber);
+        return offsetBase + RELATIVE_DUPLICATED_SMALL_CARD_ART_PALETTE;
+    }
+
     public static int calculateCardNameArtOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         int offsetBase = calculateBigCardArtOffset(cardNumber);
