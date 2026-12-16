@@ -17,7 +17,7 @@ public class CardService implements FindCardsUseCase {
 
     @Override
     public List<String> findAllCards() {
-        return List.of();
+        return cardRepository.findAll();
     }
 
     @Override
