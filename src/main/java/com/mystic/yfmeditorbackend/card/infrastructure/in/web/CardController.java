@@ -50,7 +50,7 @@ public class CardController {
     @GetMapping
     public ResponseEntity<List<CardNameResponseDto>> getAllCards() {
         List<String> cardNames = findCardsUseCase.findAllCards();
-        
+
         List<CardNameResponseDto> cardNameResponseDtos = CardWebMapper.toNameResponseList(cardNames);
 
         return ResponseEntity.ok(cardNameResponseDtos);
