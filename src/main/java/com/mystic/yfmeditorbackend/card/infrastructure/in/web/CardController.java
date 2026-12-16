@@ -2,6 +2,7 @@ package com.mystic.yfmeditorbackend.card.infrastructure.in.web;
 
 import com.mystic.yfmeditorbackend.card.domain.model.Card;
 import com.mystic.yfmeditorbackend.card.domain.port.in.FindCardsUseCase;
+import com.mystic.yfmeditorbackend.card.infrastructure.in.web.dto.response.CardNameResponseDto;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -47,15 +48,11 @@ public class CardController {
     }
 
     @GetMapping
-    public ResponseEntity<Map<String, Object>> getAllCards() {
+    public ResponseEntity<List<CardNameResponseDto>> getAllCards() {
         List<String> cardNames = findCardsUseCase.findAllCards();
+        
+        List<CardNameResponseDto> cardNameResponseDtos = CardWebMapper.toNameResponseList(cardNames);
 
-        // TESTING
-        // TODO: create dto to response
-        Map<String, Object> response = new HashMap<>();
-        response.put("ID", cardNames.size());
-        response.put("NAME", cardNames.getLast());
-
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok(cardNameResponseDtos);
     }
 }

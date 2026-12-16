@@ -16,7 +16,7 @@ public final class CardWebMapper {
 
     public static List<CardNameResponseDto> toNameResponseList(List<String> cardNames) {
         return IntStream.range(0, cardNames.size())
-                .mapToObj(i -> toNameResponse(i, cardNames.get(i)))
+                .mapToObj(i -> toNameResponse(i + 1, cardNames.get(i)))
                 .toList();
     }
 }
