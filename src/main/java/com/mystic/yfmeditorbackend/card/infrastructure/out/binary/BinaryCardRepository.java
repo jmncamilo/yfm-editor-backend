@@ -14,6 +14,7 @@ import java.nio.channels.FileChannel;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.util.List;
 
 @Repository
 public class BinaryCardRepository implements CardRepository {
@@ -54,5 +55,10 @@ public class BinaryCardRepository implements CardRepository {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public List<String> findAll() {
+        return List.of();
     }
 }
