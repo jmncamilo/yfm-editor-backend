@@ -17,11 +17,19 @@ public class CardService implements FindCardsUseCase {
 
     @Override
     public List<String> findAllCards() {
-        return cardRepository.findAll();
+        List<String> cardNames = cardRepository.findAll();
+
+        if (cardNames.isEmpty()) throw new IllegalStateException("No elements available to execute this use case!");
+
+        return cardNames;
     }
 
     @Override
     public Card findCardById(int id) {
-        return cardRepository.findById(id);
+        Card card = cardRepository.findById(id);
+
+        if (card == null) throw new IllegalStateException("Card with id " + id + " was not found...");
+
+        return card;
     }
 }

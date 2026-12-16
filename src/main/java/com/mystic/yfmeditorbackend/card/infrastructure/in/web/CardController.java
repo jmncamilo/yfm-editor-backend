@@ -9,10 +9,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/card")
+@RequestMapping("/cards")
 public class CardController {
     private final FindCardsUseCase findCardsUseCase;
 
@@ -23,10 +24,6 @@ public class CardController {
     @GetMapping("/{id}")
     public ResponseEntity<Map<String, Object>> getById(@PathVariable int id) {
         Card cardFounded = findCardsUseCase.findCardById(id);
-
-        if (cardFounded == null) {
-            return ResponseEntity.notFound().build();
-        }
 
         // TESTING
         Map<String, Object> response = new HashMap<>();
@@ -44,6 +41,18 @@ public class CardController {
         response.put("TYPE", cardFounded.getType());
         response.put("BIG CARD ART", cardFounded.getBigArtwork());
         response.put("SMALL CARD ART", cardFounded.getSmallArtwork());
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping
+    public ResponseEntity<Map<String, Object>> getAllCards() {
+        List<String> cardNames = findCardsUseCase.findAllCards();
+
+        // TESTING
+        Map<String, Object> response = new HashMap<>();
+        response.put("ID", cardNames.size());
+        response.put("NAME", cardNames.getLast());
 
         return ResponseEntity.ok(response);
     }

@@ -74,7 +74,7 @@ public class BinaryCardRepository implements CardRepository {
 
             List<String> cardNames = new ArrayList<>();
 
-            for (int i = 0; i < 722; i++) {
+            for (int i = 1; i <= 722; i++) {
                 CardTextData cardNameData = CardBitCodec.unpackName(slusBuffer, i);
                 cardNames.add(cardNameData.text());
             }
