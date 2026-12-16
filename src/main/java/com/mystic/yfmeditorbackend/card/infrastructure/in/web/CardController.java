@@ -26,6 +26,7 @@ public class CardController {
         Card cardFounded = findCardsUseCase.findCardById(id);
 
         // TESTING
+        // TODO: create dto to response
         Map<String, Object> response = new HashMap<>();
         response.put("NAME", cardFounded.getName());
         response.put("ATK", cardFounded.getAtk());
@@ -50,6 +51,7 @@ public class CardController {
         List<String> cardNames = findCardsUseCase.findAllCards();
 
         // TESTING
+        // TODO: create dto to response
         Map<String, Object> response = new HashMap<>();
         response.put("ID", cardNames.size());
         response.put("NAME", cardNames.getLast());
