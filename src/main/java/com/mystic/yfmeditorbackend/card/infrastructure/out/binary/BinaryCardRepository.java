@@ -14,6 +14,7 @@ import java.nio.channels.FileChannel;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
 import java.util.List;
 
 @Repository
@@ -59,6 +60,29 @@ public class BinaryCardRepository implements CardRepository {
 
     @Override
     public List<String> findAll() {
-        return List.of();
+        Path slus014Route = Paths.get("src/main/resources/static/yfm-files/SLUS_014.11");
+        Path wamrgRoute = Paths.get("src/main/resources/static/yfm-files/WA_MRG.MRG");
+
+        try (FileChannel slusChannel = FileChannel.open(slus014Route, StandardOpenOption.READ);
+             FileChannel wamrgChannel = FileChannel.open(wamrgRoute, StandardOpenOption.READ)) {
+
+            MappedByteBuffer slusBuffer = slusChannel.map(FileChannel.MapMode.READ_ONLY, 0, slusChannel.size());
+            slusBuffer.order(ByteOrder.LITTLE_ENDIAN);
+
+            MappedByteBuffer wamrgBuffer = wamrgChannel.map(FileChannel.MapMode.READ_ONLY, 0, wamrgChannel.size());
+            wamrgBuffer.order(ByteOrder.LITTLE_ENDIAN);
+
+            List<String> cardNames = new ArrayList<>();
+
+            for (int i = 0; i < 722; i++) {
+                CardTextData cardNameData = CardBitCodec.unpackName(slusBuffer, i);
+                cardNames.add(cardNameData.text());
+            }
+
+            return cardNames;
+
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 }
