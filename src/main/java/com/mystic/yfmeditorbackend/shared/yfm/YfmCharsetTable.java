@@ -99,4 +99,13 @@ public class YfmCharsetTable {
         int index = value & 0xFF;
         return YFM_CHARSET_TABLE[index];
     }
+
+    public static int encodeChar(char value) {
+        for (int i = 0; i < YFM_CHARSET_TABLE.length; i++) {
+            if (YFM_CHARSET_TABLE[i] == value) {
+                return i;
+            }
+        }
+        return -1;
+    }
 }
