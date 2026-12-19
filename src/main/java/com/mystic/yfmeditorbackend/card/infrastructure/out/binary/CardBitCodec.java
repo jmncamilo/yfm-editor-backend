@@ -41,6 +41,20 @@ public final class CardBitCodec {
         return new CardMainStatsData(atk, dfd, secondaryGuardianStar, primaryGuardianStar, cardType);
     }
 
+    public static int packMainStats(int atk, int dfd, int secondaryGuardianStar, int primaryGuardianStar, int cardType) {
+        if (atk < 0 || atk > 5110 || atk % 10 != 0) throw new IllegalArgumentException("ATK must be a multiple of 10 from 0 to 5110!");
+
+        if (dfd < 0 || dfd > 5110 || dfd % 10 != 0) throw new IllegalArgumentException("DEF must be a multiple of 10 from 0 to 5110!");
+
+        if (secondaryGuardianStar < 0 || secondaryGuardianStar > 15) throw new IllegalArgumentException("Secondary guardian star must be from 0 to 15!");
+
+        if (primaryGuardianStar < 0 || primaryGuardianStar > 15) throw new IllegalArgumentException("Primary guardian star must be from 0 to 15!");
+
+        if (cardType < 0 || cardType > 31) throw new IllegalArgumentException("Card type must be from 0 to 31!");
+
+        return (atk / 10) | ((dfd / 10) << 9) | (secondaryGuardianStar << 18) | (primaryGuardianStar << 22) | (cardType << 26);
+    }
+
     public static int calculateCardNameOffset(ByteBuffer buffer, int cardNumber) {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
