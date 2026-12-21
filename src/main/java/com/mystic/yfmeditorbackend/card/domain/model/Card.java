@@ -92,7 +92,7 @@ public final class Card {
         }
 
         public Builder level(int level) {
-            if (level < 0 || level > 12) throw new IllegalArgumentException("Level star must be between 1 and 12!");
+            if (level < 0 || level > 12) throw new IllegalArgumentException("Level star must be between 0 and 12!");
             this.level = level;
             return this;
         }

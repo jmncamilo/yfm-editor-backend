@@ -108,6 +108,14 @@ public final class CardBitCodec {
         return new CardSecondaryStatsData(levelCard, attributeCard);
     }
 
+    public static byte packSecondaryStats(int levelCard, int attributeCard) {
+        if (levelCard < 0 || levelCard > 12) throw new IllegalArgumentException("Level card must be between 0 and 12!");
+
+        if (attributeCard < 0 || attributeCard > 7) throw new IllegalArgumentException("Attribute card must be between 0 and 7!");
+
+        return (byte) ((attributeCard << 4) | levelCard);
+    }
+
     public static int calculateCardDescriptionOffset(ByteBuffer buffer, int cardNumber) {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
