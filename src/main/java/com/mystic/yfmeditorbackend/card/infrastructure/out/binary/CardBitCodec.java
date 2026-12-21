@@ -46,11 +46,11 @@ public final class CardBitCodec {
 
         if (dfd < 0 || dfd > 5110 || dfd % 10 != 0) throw new IllegalArgumentException("DEF must be a multiple of 10 from 0 to 5110!");
 
-        if (secondaryGuardianStar < 0 || secondaryGuardianStar > 15) throw new IllegalArgumentException("Secondary guardian star must be from 0 to 15!");
+        if (secondaryGuardianStar < 0 || secondaryGuardianStar > 10) throw new IllegalArgumentException("Secondary guardian star must be from 0 to 10!");
 
-        if (primaryGuardianStar < 0 || primaryGuardianStar > 15) throw new IllegalArgumentException("Primary guardian star must be from 0 to 15!");
+        if (primaryGuardianStar < 0 || primaryGuardianStar > 10) throw new IllegalArgumentException("Primary guardian star must be from 0 to 10!");
 
-        if (cardType < 0 || cardType > 31) throw new IllegalArgumentException("Card type must be from 0 to 31!");
+        if (cardType < 0 || cardType > 23) throw new IllegalArgumentException("Card type must be from 0 to 23!");
 
         return (atk / 10) | ((dfd / 10) << 9) | (secondaryGuardianStar << 18) | (primaryGuardianStar << 22) | (cardType << 26);
     }
