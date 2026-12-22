@@ -8,6 +8,9 @@ import com.mystic.yfmeditorbackend.shared.yfm.YfmCharsetTable;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
+import java.awt.image.IndexColorModel;
+import java.awt.image.Raster;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -269,6 +272,104 @@ public final class CardBitCodec {
 
             return output.toByteArray();
         }
+    }
+
+    public static byte[] indexedPngToYfm8bpp(byte[] sourcePng, int width, int height, int paletteSize) throws IOException {
+
+        // Validate arguments
+        if (sourcePng == null || sourcePng.length == 0) throw new IllegalArgumentException("Invalid source PNG!");
+
+        if (width <= 0 || height <= 0) throw new IllegalArgumentException("Invalid image dimensions!");
+
+        if (paletteSize != 64 && paletteSize != 256) throw new IllegalArgumentException("Palette size must be 64 or 256!");
+
+        // Read PNG
+        BufferedImage image = ImageIO.read(new ByteArrayInputStream(sourcePng));
+
+        if (image == null) throw new IllegalArgumentException("Invalid PNG image!");
+
+        // Validate dimensions
+        if (image.getWidth() != width || image.getHeight() != height) {
+            throw new IllegalArgumentException("PNG dimensions do not match!");
+        }
+
+        // Ensure the image is an indexed PNG
+        if (!(image.getColorModel() instanceof IndexColorModel colorModel)) {
+            throw new IllegalArgumentException("PNG must be indexed!");
+        }
+
+        // Validate palette
+        int actualPaletteSize = colorModel.getMapSize();
+
+        if (actualPaletteSize > paletteSize) {
+            throw new IllegalArgumentException("PNG palette exceeds the requested palette size!");
+        }
+
+        if (colorModel.getPixelSize() > 8) {
+            throw new IllegalArgumentException("PNG indexed color depth must not exceed 8 bits!");
+        }
+
+        // Validate palette opacity
+        for (int i = 0; i < actualPaletteSize; i++) {
+            if (colorModel.getAlpha(i) != 255) {
+                throw new IllegalArgumentException("Transparent or semi-transparent palette entry found at index: " + i);
+            }
+        }
+
+        // Calculate output buffer size
+        int pixelCount = Math.multiplyExact(width, height);
+        int clutSize = Math.multiplyExact(paletteSize, 2);
+        int totalSize = Math.addExact(pixelCount, clutSize);
+
+        byte[] result = new byte[totalSize];
+
+        // Extract pixel indices
+        Raster raster = image.getRaster();
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                int paletteIndex = raster.getSample(x, y, 0);
+
+                if (paletteIndex >= actualPaletteSize) {
+                    throw new IllegalArgumentException(
+                            "Invalid palette index at pixel (" + x + ", " + y + "): " + paletteIndex
+                    );
+                }
+
+                result[y * width + x] = (byte) paletteIndex;
+            }
+        }
+
+        // Convert RGB palette to PS1 BGR555
+        for (int i = 0; i < actualPaletteSize; i++) {
+            int r = colorModel.getRed(i);
+            int g = colorModel.getGreen(i);
+            int b = colorModel.getBlue(i);
+
+            int color;
+
+            // PS1 Forbidden Memories: opaque black
+            if (r == 0 && g == 0 && b == 0) {
+                color = 0x8000;
+
+            } else {
+                // Convert RGB 8-bit to RGB 5-bit
+                int r5 = (r * 31 + 127) / 255;
+                int g5 = (g * 31 + 127) / 255;
+                int b5 = (b * 31 + 127) / 255;
+
+                // Pack PS1 BGR555
+                color = r5 | (g5 << 5) | (b5 << 10);
+            }
+
+            // Write CLUT in little-endian
+            int clutOffset = pixelCount + (i * 2);
+
+            result[clutOffset] = (byte) (color & 0xFF);
+            result[clutOffset + 1] = (byte) ((color >> 8) & 0xFF);
+        }
+
+        return result;
     }
 
     public static byte[] unpackBigCardArt(ByteBuffer buffer, int cardNumber) throws IOException {
