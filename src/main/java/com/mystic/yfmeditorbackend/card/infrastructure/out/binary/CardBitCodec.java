@@ -107,6 +107,10 @@ public final class CardBitCodec {
         return output.toByteArray();
     }
 
+    public static byte[] packName(String cardName) {
+        return packText(cardName);
+    }
+
     public static int calculateSecondaryCardStatsOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         return INITIAL_BLOCK_CARD_SECONDARY_STATS + (cardNumber - 1);
