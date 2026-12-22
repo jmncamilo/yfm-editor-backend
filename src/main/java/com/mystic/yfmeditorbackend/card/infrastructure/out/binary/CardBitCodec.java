@@ -90,6 +90,23 @@ public final class CardBitCodec {
         return new CardTextData(nameCardBuilder.toString(), bytesCounter);
     }
 
+    public static byte[] packText(String cardText) {
+        if (cardText == null || cardText.isEmpty()) throw new IllegalArgumentException("Card text cannot be empty!");
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+        for (int i = 0; i < cardText.length(); i++) {
+            char character = cardText.charAt(i);
+            int charCode = YfmCharsetTable.encodeChar(character);
+
+            if (charCode == -1) throw new IllegalArgumentException("Character is not supported by the YFM charset table!");
+
+            output.write(charCode);
+        }
+
+        return output.toByteArray();
+    }
+
     public static int calculateSecondaryCardStatsOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         return INITIAL_BLOCK_CARD_SECONDARY_STATS + (cardNumber - 1);

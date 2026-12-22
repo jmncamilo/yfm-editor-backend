@@ -102,7 +102,8 @@ public class YfmCharsetTable {
 
     public static int encodeChar(char value) {
         for (int i = 0; i < YFM_CHARSET_TABLE.length; i++) {
-            if (YFM_CHARSET_TABLE[i] == value) {
+            char tableChar = YFM_CHARSET_TABLE[i];
+            if (tableChar != '\0' && tableChar == value) {
                 return i;
             }
         }
