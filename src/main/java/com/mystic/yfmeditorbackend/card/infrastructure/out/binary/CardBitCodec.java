@@ -169,6 +169,10 @@ public final class CardBitCodec {
         return new CardTextData(descriptionCardBuilder.toString(), bytesCounter);
     }
 
+    public static byte[] packDescription(String cardDescription) {
+        return packText(cardDescription);
+    }
+
     // Calculates the pixel offset of the first card, which marks the start of the resource block used below
     public static int calculateBigCardArtOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
