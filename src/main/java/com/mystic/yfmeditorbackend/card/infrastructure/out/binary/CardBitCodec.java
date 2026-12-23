@@ -23,6 +23,8 @@ public final class CardBitCodec {
         throw new UnsupportedOperationException("Utility class");
     }
 
+    // =========== Card main stats ===========
+
     public static int calculateMainStatsOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         return CardOffsets.INITIAL_BLOCK_CARD_MAIN_STATS + ((cardNumber - 1) * 4);
@@ -57,6 +59,8 @@ public final class CardBitCodec {
 
         return (atk / 10) | ((dfd / 10) << 9) | (secondaryGuardianStar << 18) | (primaryGuardianStar << 22) | (cardType << 26);
     }
+
+    // =========== Card name ===========
 
     public static int calculateCardNameOffset(ByteBuffer buffer, int cardNumber) {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
@@ -114,6 +118,8 @@ public final class CardBitCodec {
         return packText(cardName);
     }
 
+    // =========== Card secondary stats ===========
+
     public static int calculateSecondaryCardStatsOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
         return INITIAL_BLOCK_CARD_SECONDARY_STATS + (cardNumber - 1);
@@ -139,6 +145,8 @@ public final class CardBitCodec {
 
         return (byte) ((attributeCard << 4) | levelCard);
     }
+
+    // =========== Card description ===========
 
     public static int calculateCardDescriptionOffset(ByteBuffer buffer, int cardNumber) {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
@@ -175,6 +183,8 @@ public final class CardBitCodec {
     public static byte[] packDescription(String cardDescription) {
         return packText(cardDescription);
     }
+
+    // =========== Card artworks ===========
 
     // Calculates the pixel offset of the first card, which marks the start of the resource block used below
     public static int calculateBigCardArtOffset(int cardNumber) {
@@ -413,6 +423,8 @@ public final class CardBitCodec {
     public static byte[] packSmallCardArt(byte[] sourcePng) throws IOException {
         return indexedPngToYfm8bpp(sourcePng, 40, 32, 64);
     }
+
+    // =========== Card password and cost ===========
 
     public static int calculatePasswordAndCostOffset(int cardNumber) {
         if (cardNumber < 1 || cardNumber > 722) throw new IllegalArgumentException("Card number must be from 1 to 722!");
