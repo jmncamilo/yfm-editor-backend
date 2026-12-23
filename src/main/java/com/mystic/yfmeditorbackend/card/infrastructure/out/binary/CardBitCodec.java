@@ -389,6 +389,10 @@ public final class CardBitCodec {
         return yfm8bppIndexedToPng(pixelBytes, clutBytes, 102, 96);
     }
 
+    public static byte[] packBigCardArt(byte[] sourcePng) throws IOException {
+        return indexedPngToYfm8bpp(sourcePng, 102, 96, 256);
+    }
+
     public static byte[] unpackSmallCardArt(ByteBuffer buffer, int cardNumber) throws IOException {
         if (buffer == null) throw new IllegalArgumentException("Buffer cannot be null!");
 
