@@ -456,4 +456,6 @@ public final class CardBitCodec {
 
         return new CardPasswordCostData(passwordValue, starchipCostValue);
     }
+
+    // TODO: create password and cost pack method
 }
