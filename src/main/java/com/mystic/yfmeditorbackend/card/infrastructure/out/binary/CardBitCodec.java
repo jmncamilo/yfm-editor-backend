@@ -46,7 +46,7 @@ public final class CardBitCodec {
         return new CardMainStatsData(atk, dfd, secondaryGuardianStar, primaryGuardianStar, cardType);
     }
 
-    public static int packMainStats(int atk, int dfd, int secondaryGuardianStar, int primaryGuardianStar, int cardType) {
+    public static int packMainStats(int atk, int dfd, int primaryGuardianStar, int secondaryGuardianStar, int cardType) {
         if (atk < 0 || atk > 5110 || atk % 10 != 0) throw new IllegalArgumentException("ATK must be a multiple of 10 from 0 to 5110!");
 
         if (dfd < 0 || dfd > 5110 || dfd % 10 != 0) throw new IllegalArgumentException("DEF must be a multiple of 10 from 0 to 5110!");
