@@ -457,5 +457,30 @@ public final class CardBitCodec {
         return new CardPasswordCostData(passwordValue, starchipCostValue);
     }
 
-    // TODO: create password and cost pack method
+    public static byte[] packPasswordAndStarchipCost(String password, int starchipCost) {
+        if (starchipCost < 0 || starchipCost > 999999) throw new IllegalArgumentException("Starchip cost must be between 0 and 999999!");
+
+        if (password == null) {
+            return ByteBuffer.allocate(8)
+                    .order(ByteOrder.LITTLE_ENDIAN)
+                    .putInt(starchipCost)
+                    .putInt(0xFFFFFFFE)
+                    .array();
+        }
+
+        if (!password.matches("[0-9]{8}")) throw new IllegalArgumentException("Password must contain exactly 8 digits (0-9)!");
+
+        ByteBuffer result = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
+        result.putInt(starchipCost);
+
+        // Encode reverse BCD
+        for (int i = 0; i < 4; i++) {
+            int first = password.charAt(i * 2) - '0';
+            int second = password.charAt(i * 2 + 1) - '0';
+
+            result.put(7 - i, (byte) ((first << 4) | second));
+        }
+
+        return result.array();
+    }
 }
